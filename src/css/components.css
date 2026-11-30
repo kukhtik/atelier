@@ -749,3 +749,4 @@ li { margin-bottom: .4em; }
   }
 }
 @media (prefers-reduced-motion: reduce) { .spin, .lift { animation: none !important; } }
+.ax-title { font-family: var(--font-display); font-size: 20px; letter-spacing: .04em; }
