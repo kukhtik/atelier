@@ -71,7 +71,7 @@ function towerElevation() {
   // этажи: плита + окно + мullions
   for (let f = 0; f <= T.floors; f++) {
     const y = T.top + f * fh;
-    out.push(`<g class="seq" style="--i:${f}">`);
+    out.push(`<g class="seq wave" style="--i:${f}">`);
     out.push(`<path d="M${T.x1} ${P(y)} L${T.x2} ${P(y)}" stroke="var(--fg-primary)" stroke-width="1.6"/>`);
     if (f < T.floors) {
       out.push(`<path d="M${T.x1} ${P(y + 5)} L${T.x2} ${P(y + 5)}" stroke="var(--line-structural)" stroke-width="0.8"/>`);
@@ -122,18 +122,18 @@ function sphereElevation() {
   out.push(`<circle cx="${S.cx}" cy="${S.cy}" r="${S.r + 4}" fill="var(--bg)" stroke="var(--bg)" stroke-width="10"/>`);
   out.push(`<circle cx="${S.cx}" cy="${S.cy}" r="${S.r}" fill="url(#shellLight)" stroke="var(--fg-primary)" stroke-width="3"/>`);
   // меридианы
-  for (let m = 1; m < 36; m++) {
-    const k = Math.cos((m * Math.PI) / 36);
-    const back = Math.sin((m * Math.PI) / 36) < 0;
+  for (let m = 1; m < 32; m++) {
+    const k = Math.cos((m * Math.PI) / 32);
+    const back = Math.sin((m * Math.PI) / 32) < 0;
     const cls = back ? `seq` : `seq spin`;
     if (m % 6 === 1) out.push(`<g class="${cls}" style="--i:${Math.floor(m / 6) + 2}">`);
     out.push(`<ellipse cx="${S.cx}" cy="${S.cy}" rx="${P(Math.abs(k) * S.r)}" ry="${S.r}" fill="none" stroke="var(--line-structural)" stroke-width="${back ? 0.5 : 0.8}" ${back ? 'stroke-dasharray="5 4" opacity=".45"' : 'opacity=".9"'}/>`);
     if (m % 6 === 0) out.push(`</g>`);
   }
   // параллели
-  for (let p = -12; p <= 12; p++) {
+  for (let p = -10; p <= 10; p++) {
     if (!p) continue;
-    const dy = (p / 13) * S.r;
+    const dy = (p / 11) * S.r;
     const rx = Math.sqrt(S.r * S.r - dy * dy);
     if ((p + 13) % 6 === 1) out.push(`<g class="seq" style="--i:${Math.floor((p + 13) / 6) + 3}">`);
     out.push(`<ellipse cx="${S.cx}" cy="${P(S.cy + dy)}" rx="${P(rx)}" ry="${P(rx * 0.16)}" fill="none" stroke="var(--line-structural)" stroke-width="0.7" opacity=".8"/>`);
@@ -382,12 +382,12 @@ export function institute(lang) {
 </defs>
 <g class="plot" style="color: var(--fg-primary)">
   ${gridBubbles()}
-  <g class="scanline" aria-hidden="true"><path d="M40 0H1560" stroke="var(--accent-primary)" stroke-width="1" stroke-opacity=".45"/></g>
+  <g class="scanline" aria-hidden="true"><path d="M40 0H1560" stroke="var(--accent-primary)" stroke-width="2" stroke-opacity=".85"/></g>
   ${sitePlan()}
   <path d="M100 ${GY} L1080 ${GY}" stroke="var(--fg-primary)" stroke-width="2"/>
   ${towerElevation()}
-  <rect class="lift" x="${T.x1 + 24}" y="${T.top + 14}" width="12" height="18" fill="var(--accent-primary)" style="--lift:${GY - T.top - 34}px"/>
-  <rect class="lift lift2" x="${T.x2 - 36}" y="${T.top + 14}" width="12" height="18" fill="var(--fg-secondary)" style="--lift:${GY - T.top - 34}px"/>
+  <rect class="lift" x="${T.x1 + 24}" y="${T.top + 14}" width="16" height="22" fill="var(--accent-primary)" style="--lift:${GY - T.top - 34}px"/>
+  <rect class="lift lift2" x="${T.x2 - 36}" y="${T.top + 14}" width="16" height="22" fill="var(--accent-primary)" opacity=".55" style="--lift:${GY - T.top - 34}px"/>
   ${bridgeElevation()}
   ${sphereElevation()}
   ${section()}

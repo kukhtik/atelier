@@ -8,7 +8,7 @@ const L = "АБВГДЕЖИКЛМН";
 const open = (id, label) =>
   `<svg class="bld sheet-bld" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}" xmlns="http://www.w3.org/2000/svg"><title id="${id}">${escape(label)}</title>`;
 
-const scan = () => `<g class="scanline" aria-hidden="true"><path d="M20 0H1580" stroke="var(--accent-primary)" stroke-width="1" stroke-opacity=".4"/></g>`;
+const scan = () => `<g class="scanline" aria-hidden="true"><rect x="20" y="-16" width="1560" height="16" fill="var(--accent-primary)" opacity=".06"/><path d="M20 0H1580" stroke="var(--accent-primary)" stroke-width="2" stroke-opacity=".8"/></g>`;
 
 function bubbles(xs, top = 56) {
   return xs

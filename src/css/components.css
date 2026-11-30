@@ -750,3 +750,19 @@ li { margin-bottom: .4em; }
 }
 @media (prefers-reduced-motion: reduce) { .spin, .lift { animation: none !important; } }
 .ax-title { font-family: var(--font-display); font-size: 20px; letter-spacing: .04em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .seq.wave {
+    animation: seq-in .5s cubic-bezier(.2,0,0,1) both, wave 7s linear infinite;
+    animation-delay: calc(var(--i, 0) * 45ms), calc(1.6s + var(--i, 0) * 150ms);
+  }
+  @keyframes wave { 0%, 100% { opacity: 1; } 10% { opacity: .42; } 22% { opacity: 1; } }
+  .scanline { animation-duration: 5.5s; }
+  .lift { animation-duration: 8s; }
+  .spin { animation-duration: 9s; }
+}
+
+/* скан-линия видна с первого взгляда */
+.scanline path { stroke-width: 3px; stroke-opacity: 1; }
+.scanline rect { opacity: .12; }
+@media (prefers-reduced-motion: no-preference) { .scanline { animation-duration: 3.6s; } }
