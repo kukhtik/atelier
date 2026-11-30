@@ -18,32 +18,37 @@ const scanline = () =>
 
 /** Ступенчатая башня (Феррис): террасы, оконные сетки, лестницы. */
 export function ziggurat(seed = "about", label = "Разрез опыта") {
-  const r = seedRand(seed);
   const out = [];
   const cx = 450, base = 560;
   let w = 520, y = base;
+  // земля с штриховкой
+  out.push(`<path d="M60 ${base} H840" stroke="var(--fg-primary)" stroke-width="3"/>`);
+  for (let x = 70; x < 840; x += 18) out.push(`<path d="M${x} ${base} l-9 9" stroke="var(--line-structural)" stroke-width="0.9"/>`);
   for (let i = 0; i < 5; i++) {
     const h = 58 + i * 6;
     out.push(`<g class="b-floor" style="--i:${i}">`);
-    out.push(`<rect x="${cx - w / 2}" y="${y - h}" width="${w}" height="${h}" fill="var(--bg)" stroke="var(--fg-primary)" stroke-width="${i === 0 ? 3 : 2}"/>`);
-    for (let x = cx - w / 2 + 12; x < cx + w / 2 - 8; x += 16) {
-      out.push(`<path d="M${x} ${y - h + 8}v${h - 16}" stroke="var(--line-structural)" stroke-width="0.7"/>`);
-    }
-    for (let yy = y - h + 12; yy < y - 6; yy += 14) {
-      out.push(`<path d="M${cx - w / 2 + 6} ${yy}h${w - 12}" stroke="var(--line-grid-decor)" stroke-width="0.6"/>`);
+    // массив с штриховкой стен
+    out.push(`<rect x="${cx - w / 2}" y="${y - h}" width="${w}" height="${h}" fill="var(--bg)" stroke="var(--fg-primary)" stroke-width="${i === 0 ? 3.4 : 2.4}"/>`);
+    const hat = [];
+    for (let hx = cx - w / 2 + 4; hx < cx + w / 2 - 4; hx += 7) hat.push(`M${hx} ${y} l-${Math.min(h, 10)} -${Math.min(h, 10)}`);
+    out.push(`<path d="${hat.join(" ")}" stroke="var(--line-grid-decor)" stroke-width="0.6"/>`);
+    // плиты перекрытий
+    for (let fy = y - h + 14; fy < y - 6; fy += 16) out.push(`<path d="M${cx - w / 2 + 8} ${fy}h${w - 16}" stroke="var(--line-structural)" stroke-width="0.8"/>`);
+    // окна
+    for (let x = cx - w / 2 + 16; x < cx + w / 2 - 10; x += 22) {
+      out.push(`<rect x="${x}" y="${y - h + 6}" width="9" height="${h - 12}" fill="none" stroke="var(--line-structural)" stroke-width="0.7"/>`);
     }
     out.push(`</g>`);
     y -= h;
     w *= 0.78;
   }
-  // лестницы по бокам
-  for (let i = 0; i < 3; i++) {
-    const sx = cx - 300 - i * 40, sy = base - 10 - i * 8;
-    for (let k = 0; k < 9; k++) out.push(`<path d="M${sx + k * 5} ${sy - k * 5}h12" stroke="var(--fg-secondary)" stroke-width="1"/>`);
-  }
   // шпиль
-  out.push(`<path d="M${cx} ${y} L${cx} ${y - 90}" stroke="var(--fg-primary)" stroke-width="2"/>`);
-  out.push(`<circle class="b-node" style="--i:1" cx="${cx}" cy="${y - 96}" r="4" fill="var(--accent-primary)"/>`);
+  out.push(`<path d="M${cx} ${y} L${cx} ${y - 96}" stroke="var(--fg-primary)" stroke-width="2.4"/>`);
+  out.push(`<path d="M${cx - 6} ${y} L${cx} ${y - 18} L${cx + 6} ${y}`.replace('"', '"') + ` L${cx - 6} ${y} Z" fill="none" stroke="var(--fg-primary)" stroke-width="1.2"/>`);
+  out.push(`<g class="b-node" style="--i:1"><circle cx="${cx}" cy="${y - 100}" r="4" fill="var(--accent-primary)"/></g>`);
+  // фигура масштаба
+  out.push(`<g stroke="var(--fg-primary)" stroke-width="2" fill="none"><circle cx="140" cy="${base - 30}" r="4"/><path d="M140 ${base - 26} L140 ${base - 14} M140 ${base - 14} L135 ${base} M140 ${base - 14} L145 ${base} M135 ${base - 20} L145 ${base - 20}"/></g>`);
+  out.push(`<text x="154" y="${base - 20}" class="ax-label" fill="var(--fg-secondary)">1:500</text>`);
   return head(label, `bld-${seed}`) + `<g class="b-mass">${out.join("")}</g>` + scanline() + `</svg>`;
 }
 
