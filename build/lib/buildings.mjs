@@ -154,7 +154,7 @@ export function spiral(seed = "spiral", label = "Спираль", links = []) {
     const cx0 = ax(u) + Math.cos(a) * 70, cy0 = y + Math.sin(a) * 18;
     const l = links[i];
     if (l) {
-      out.push(`<a href="${l.href}" rel="noopener" class="b-node" style="--i:${i}" aria-label="${l.label}"><rect x="${(cx0 - 30).toFixed(1)}" y="${(cy0 - 12).toFixed(1)}" width="120" height="24" fill="var(--bg)" stroke="var(--accent-primary)" stroke-width="1.2"/><text x="${(cx0 - 22).toFixed(1)}" y="${(cy0 + 4).toFixed(1)}" class="ax-label" fill="var(--accent-primary)">${l.label}</text></a>`);
+      out.push(`<a href="${l.href}" rel="noopener" class="b-node" style="--i:${i}" aria-label="${l.label}"><rect x="${(cx0 - 30).toFixed(1)}" y="${(cy0 - 17).toFixed(1)}" width="120" height="34" fill="var(--bg)" stroke="var(--accent-primary)" stroke-width="1.2"/><text x="${(cx0 - 22).toFixed(1)}" y="${(cy0 + 5).toFixed(1)}" class="ax-label" fill="var(--accent-primary)">${l.label}</text></a>`);
     } else {
       out.push(`<g class="b-node" style="--i:${i}"><rect x="${(cx0 - 18).toFixed(1)}" y="${(cy0 - 11).toFixed(1)}" width="36" height="22" fill="var(--bg)" stroke="var(--accent-primary)" stroke-width="1"/></g>`);
     }

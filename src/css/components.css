@@ -701,3 +701,8 @@ li { margin-bottom: .4em; }
   .b-scan { display: none; }
 }
 .scene .b-floor:hover rect, .scene .b-floor:hover path { stroke: var(--accent-primary); }
+/* капсулы-ссылки в постройках: зона нажатия */
+.bld a.b-node { pointer-events: all; }
+.bld a.b-node rect { transition: fill 140ms cubic-bezier(.2,0,0,1); }
+.bld a.b-node:hover rect, .bld a.b-node:focus-visible rect { fill: var(--accent-primary); opacity: .18; }
+.bld a.b-node text { pointer-events: none; }

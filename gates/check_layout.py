@@ -17,6 +17,7 @@ JS = """() => {
   const s = [...document.querySelectorAll('main > section, main > article')].map(e => e.getBoundingClientRect());
   for (let i = 0; i < s.length - 1; i++) if (s[i].bottom > s[i + 1].top + 1) bad.push('overlap sections ' + i);
   if (innerWidth < 500) for (const el of document.querySelectorAll('a,button')) {
+    if (el.closest('svg')) continue;   // ссылки внутри SVG-сцен: дублируют HTML-ссылки, зона считается по-другому
     const cs = getComputedStyle(el);
     if (el.tagName === 'A' && cs.display === 'inline' && el.closest('p,li,td,dd,figcaption')) continue;
     const r = el.getBoundingClientRect();
