@@ -71,11 +71,13 @@ function towerElevation() {
   // этажи: плита + окно + мullions
   for (let f = 0; f <= T.floors; f++) {
     const y = T.top + f * fh;
+    out.push(`<g class="seq" style="--i:${f}">`);
     out.push(`<path d="M${T.x1} ${P(y)} L${T.x2} ${P(y)}" stroke="var(--fg-primary)" stroke-width="1.6"/>`);
     if (f < T.floors) {
       out.push(`<path d="M${T.x1} ${P(y + 5)} L${T.x2} ${P(y + 5)}" stroke="var(--line-structural)" stroke-width="0.8"/>`);
       out.push(`<path d="M${T.x1} ${P(y + fh - 6)} L${T.x2} ${P(y + fh - 6)}" stroke="var(--line-structural)" stroke-width="0.8"/>`);
     }
+    out.push(`</g>`);
   }
   const mull = [];
   for (let x = T.x1 + 6; x < T.x2; x += 6) mull.push(`M${P(x)} ${T.top + 4}L${P(x)} ${GY - 4}`);
@@ -123,14 +125,19 @@ function sphereElevation() {
   for (let m = 1; m < 36; m++) {
     const k = Math.cos((m * Math.PI) / 36);
     const back = Math.sin((m * Math.PI) / 36) < 0;
+    const cls = back ? `seq` : `seq spin`;
+    if (m % 6 === 1) out.push(`<g class="${cls}" style="--i:${Math.floor(m / 6) + 2}">`);
     out.push(`<ellipse cx="${S.cx}" cy="${S.cy}" rx="${P(Math.abs(k) * S.r)}" ry="${S.r}" fill="none" stroke="var(--line-structural)" stroke-width="${back ? 0.5 : 0.8}" ${back ? 'stroke-dasharray="5 4" opacity=".45"' : 'opacity=".9"'}/>`);
+    if (m % 6 === 0) out.push(`</g>`);
   }
   // параллели
   for (let p = -12; p <= 12; p++) {
     if (!p) continue;
     const dy = (p / 13) * S.r;
     const rx = Math.sqrt(S.r * S.r - dy * dy);
+    if ((p + 13) % 6 === 1) out.push(`<g class="seq" style="--i:${Math.floor((p + 13) / 6) + 3}">`);
     out.push(`<ellipse cx="${S.cx}" cy="${P(S.cy + dy)}" rx="${P(rx)}" ry="${P(rx * 0.16)}" fill="none" stroke="var(--line-structural)" stroke-width="0.7" opacity=".8"/>`);
+    if ((p + 13) % 6 === 0) out.push(`</g>`);
   }
   // триангуляция оболочки: дуги-панели
   for (let m = 0; m < 24; m++) {
@@ -154,6 +161,7 @@ function sphereElevation() {
   }
   // амфитеатр: кольца и места
   for (let ring = 1; ring <= 7; ring++) {
+    out.push(`<g class="seq" style="--i:${ring + 6}">`);
     const rr = 26 + ring * 14;
     out.push(`<ellipse cx="${S.cx}" cy="${S.cy + 40}" rx="${rr}" ry="${P(rr * 0.34)}" fill="none" stroke="var(--line-structural)" stroke-width="0.8"/>`);
     const seats = 10 + ring * 4;
@@ -164,6 +172,7 @@ function sphereElevation() {
       seatPath.push(`M${P(x)} ${P(y)}v4`);
     }
     out.push(`<path d="${seatPath.join(" ")}" stroke="var(--fg-secondary)" stroke-width="1" fill="none"/>`);
+    out.push(`</g>`);
   }
   // постамент и вход
   out.push(`<path d="M${S.cx - 52} ${S.cy + S.r - 8} L${S.cx + 52} ${S.cy + S.r - 8} L${S.cx + 34} ${GY} L${S.cx - 34} ${GY} Z" fill="none" stroke="var(--fg-primary)" stroke-width="2"/>`);
@@ -194,12 +203,14 @@ function section() {
   out.push(hatchPolygon([[cx + r - 26, GY], [cx + r, GY], [cx + r, cy], [cx + r - 26, cy]], 7));
   // полы и ярусы
   for (let i = 1; i <= 5; i++) {
+    out.push(`<g class="seq" style="--i:${i}">`);
     const y = GY - i * 46;
     const half = Math.sqrt(Math.max(0, r * r - (cy - y) ** 2));
     out.push(`<path d="M${P(cx - half + 8)} ${y} L${P(cx + half - 8)} ${y}" stroke="var(--fg-primary)" stroke-width="1.2"/>`);
     for (let x = cx - half + 16; x < cx + half - 16; x += 16) {
       out.push(`<path d="M${P(x)} ${y} l0 6" stroke="var(--line-structural)" stroke-width="0.8"/>`);
     }
+    out.push(`</g>`);
   }
   // стержни арматуры по контуру
   const bars = [];
@@ -340,7 +351,7 @@ export function institute(lang) {
     .join("");
 
   const pointer = balloons
-    .map(([n, x, y]) => `<g class="det" style="--d:${0.6 + n * 0.08}s"><circle cx="${x}" cy="${y}" r="9" fill="var(--bg)" stroke="var(--accent-primary)" stroke-width="1.2"/><text x="${x}" y="${y + 4}" text-anchor="middle" class="ax-label" fill="var(--accent-primary)">${n}</text></g>`)
+    .map(([n, x, y]) => `<g class="det pulse" style="--d:${0.6 + n * 0.08}s"><circle cx="${x}" cy="${y}" r="9" fill="var(--bg)" stroke="var(--accent-primary)" stroke-width="1.2"/><text x="${x}" y="${y + 4}" text-anchor="middle" class="ax-label" fill="var(--accent-primary)">${n}</text></g>`)
     .join("");
 
   const legendItems = ru
@@ -371,9 +382,12 @@ export function institute(lang) {
 </defs>
 <g class="plot" style="color: var(--fg-primary)">
   ${gridBubbles()}
+  <g class="scanline" aria-hidden="true"><path d="M40 0H1560" stroke="var(--accent-primary)" stroke-width="1" stroke-opacity=".45"/></g>
   ${sitePlan()}
   <path d="M100 ${GY} L1080 ${GY}" stroke="var(--fg-primary)" stroke-width="2"/>
   ${towerElevation()}
+  <rect class="lift" x="${T.x1 + 24}" y="${T.top + 14}" width="12" height="18" fill="var(--accent-primary)" style="--lift:${GY - T.top - 34}px"/>
+  <rect class="lift lift2" x="${T.x2 - 36}" y="${T.top + 14}" width="12" height="18" fill="var(--fg-secondary)" style="--lift:${GY - T.top - 34}px"/>
   ${bridgeElevation()}
   ${sphereElevation()}
   ${section()}

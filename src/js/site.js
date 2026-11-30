@@ -115,6 +115,25 @@
     sheet.addEventListener("pointerleave", function () { sheet.classList.remove("is-hot"); });
   }
 
+  // Параллакс чертёжных листов
+  function initParallax() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var hosts = document.querySelectorAll(".ts-figure, .scene");
+    for (var i = 0; i < hosts.length; i++) {
+      (function (h) {
+        h.addEventListener("pointermove", function (ev) {
+          var r = h.getBoundingClientRect();
+          h.style.setProperty("--mx", ((ev.clientX - r.left) / r.width - 0.5).toFixed(3));
+          h.style.setProperty("--my", ((ev.clientY - r.top) / r.height - 0.5).toFixed(3));
+        });
+        h.addEventListener("pointerleave", function () {
+          h.style.setProperty("--mx", 0);
+          h.style.setProperty("--my", 0);
+        });
+      })(hosts[i]);
+    }
+  }
+
   // Появление блоков
   function initReveal() {
     var items = document.querySelectorAll(".reveal");
@@ -132,6 +151,6 @@
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { init(); initMode(); initCoords(); initGraph(); initCross(); initReveal(); });
-  } else { init(); initMode(); initCoords(); initGraph(); initCross(); initReveal(); }
+    document.addEventListener("DOMContentLoaded", function () { init(); initMode(); initCoords(); initGraph(); initCross(); initReveal(); initParallax(); });
+  } else { init(); initMode(); initCoords(); initGraph(); initCross(); initReveal(); initParallax(); }
 })();

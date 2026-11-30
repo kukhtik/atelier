@@ -706,3 +706,46 @@ li { margin-bottom: .4em; }
 .bld a.b-node rect { transition: fill 140ms cubic-bezier(.2,0,0,1); }
 .bld a.b-node:hover rect, .bld a.b-node:focus-visible rect { fill: var(--accent-primary); opacity: .18; }
 .bld a.b-node text { pointer-events: none; }
+
+/* ---------- оживление сложного листа ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .seq { animation: seq-in .55s cubic-bezier(.2,0,0,1) both; animation-delay: calc(var(--i, 0) * 55ms); }
+  @keyframes seq-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+
+  .scanline { animation: scan-y 9s linear infinite; }
+  @keyframes scan-y {
+    0%   { transform: translateY(-20px); opacity: 0; }
+    6%   { opacity: 1; }
+    94%  { opacity: 1; }
+    100% { transform: translateY(1080px); opacity: 0; }
+  }
+
+  .pulse { animation: pulse-soft 3.6s ease-in-out infinite; }
+  @keyframes pulse-soft { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+  .ts-figure, .scene { --mx: 0; --my: 0; }
+  .ts-figure svg, .scene svg { transform: translate(calc(var(--mx) * 7px), calc(var(--my) * 7px)); transition: transform .35s cubic-bezier(.2,0,0,1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seq, .scanline, .pulse { animation: none !important; opacity: 1; }
+  .scanline { display: none; }
+}
+.scene--sheet { padding: var(--s-2); }
+.scene--sheet .sheet-bld { max-height: 78vh; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .spin { transform-box: fill-box; transform-origin: center; animation: spin-y 14s ease-in-out infinite; }
+  @keyframes spin-y { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.86); } }
+
+  .lift { animation: lift-run 11s cubic-bezier(.4,0,.6,1) infinite; }
+  .lift2 { animation-duration: 13s; animation-delay: -4s; }
+  @keyframes lift-run {
+    0%   { transform: translateY(0); opacity: .9; }
+    45%  { transform: translateY(var(--lift, 600px)); opacity: .9; }
+    50%  { transform: translateY(var(--lift, 600px)); opacity: 0; }
+    52%  { transform: translateY(0); opacity: 0; }
+    56%  { transform: translateY(0); opacity: .9; }
+    100% { transform: translateY(0); opacity: .9; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .spin, .lift { animation: none !important; } }

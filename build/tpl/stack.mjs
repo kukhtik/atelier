@@ -1,7 +1,7 @@
 // Узлы: граф технологий + таблица связей (спека §11, слот 03).
 import { escape, attr } from "../lib/html.mjs";
 import { graph } from "../lib/graph.mjs";
-import { grid } from "../lib/buildings.mjs";
+import { spatialCity } from "../lib/sheets.mjs";
 
 export function stackPage(ctx, lang) {
   const { site, stack } = ctx;
@@ -19,7 +19,7 @@ export function stackPage(ctx, lang) {
 
   return `<section class="section" id="s-03">
   <div class="section-head"><span class="num">03</span><h2>${escape(t(site.ui.stack))}</h2><span class="rule"></span><span class="dwg">${stack.nodes.length} ${lang === "ru" ? "УЗЛОВ" : "NODES"}</span></div>
-  <figure class="scene">${grid("stack", lang === "ru" ? "Пространственная решётка стека" : "Spatial grid of the stack", Math.min(stack.nodes.length, 30))}</figure>
+  <figure class="scene scene--sheet">${spatialCity(lang, Math.min(stack.nodes.length * 2, 56))}</figure>
   <div class="grid">
     <div class="c-full"><div class="graph-wrap">${graph(stack, lang)}</div><p class="dwg" style="margin-top:var(--s-2)">${lang === "ru" ? "ПРОКРУТКА ПО ГОРИЗОНТАЛИ →" : "SCROLL HORIZONTALLY →"}</p></div>
     <div class="c-two-thirds">

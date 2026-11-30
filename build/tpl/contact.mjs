@@ -1,6 +1,6 @@
 // Контакт: почта, репозитории, CV (спека §11, слот 05).
 import { escape, attr, assetHref } from "../lib/html.mjs";
-import { spiral } from "../lib/buildings.mjs";
+import { tatlinTower } from "../lib/sheets.mjs";
 
 export function contactPage(ctx, lang, route = "contact") {
   const { site } = ctx;
@@ -25,7 +25,7 @@ export function contactPage(ctx, lang, route = "contact") {
 
   return `<section class="section" id="s-05">
   <div class="section-head"><span class="num">05</span><h2>${escape(t(site.ui.contact))}</h2><span class="rule"></span><span class="dwg">${escape(t(site.availability))}</span></div>
-  <figure class="scene">${spiral("contact", lang === "ru" ? "Ось связи: каналы" : "Axis of contact: channels", [{label: "EMAIL", href: `mailto:${site.email}`}, {label: "GITHUB", href: site.github}, {label: "LINKEDIN", href: site.linkedin}])}</figure>
+  <figure class="scene">${tatlinTower(lang, [{label: "EMAIL", href: `mailto:${site.email}`}, {label: "GITHUB", href: site.github}, {label: "LINKEDIN", href: site.linkedin}])}</figure>
   <div class="grid">
     <div class="c-half">
       <table class="spec"><tbody>${rowsHtml}</tbody></table>
