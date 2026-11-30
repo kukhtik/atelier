@@ -118,7 +118,7 @@ export function grid(seed = "grid", label = "Пространственная р
 }
 
 /** Спираль Татлина: наклонная ось с витками. */
-export function spiral(seed = "spiral", label = "Спираль") {
+export function spiral(seed = "spiral", label = "Спираль", links = []) {
   const out = [];
   const cx = 450, top = 90, bottom = 560, tilt = 0.42;
   const ax = (t) => cx + (t - 0.5) * 260 * tilt;
@@ -146,11 +146,18 @@ export function spiral(seed = "spiral", label = "Спираль") {
     }
     out.push(`<path d="${ties.join(" ")}" stroke="var(--line-structural)" stroke-width="0.7"/>`);
   }
-  // капсулы-объёмы
-  for (let i = 0; i < 10; i++) {
-    const u = i / 9, y = bottom - (bottom - top) * u;
+  // капсулы-объёмы: каналы связи
+  const n = Math.max(links.length, 3);
+  for (let i = 0; i < n; i++) {
+    const u = (i + 1) / (n + 1), y = bottom - (bottom - top) * u;
     const a = (u * turns) * Math.PI * 2;
-    out.push(`<g class="b-node" style="--i:${i}"><rect x="${(ax(u) + Math.cos(a) * 70 - 18).toFixed(1)}" y="${(y + Math.sin(a) * 18 - 11).toFixed(1)}" width="36" height="22" fill="var(--bg)" stroke="var(--accent-primary)" stroke-width="1"/></g>`);
+    const cx0 = ax(u) + Math.cos(a) * 70, cy0 = y + Math.sin(a) * 18;
+    const l = links[i];
+    if (l) {
+      out.push(`<a href="${l.href}" rel="noopener" class="b-node" style="--i:${i}" aria-label="${l.label}"><rect x="${(cx0 - 30).toFixed(1)}" y="${(cy0 - 12).toFixed(1)}" width="120" height="24" fill="var(--bg)" stroke="var(--accent-primary)" stroke-width="1.2"/><text x="${(cx0 - 22).toFixed(1)}" y="${(cy0 + 4).toFixed(1)}" class="ax-label" fill="var(--accent-primary)">${l.label}</text></a>`);
+    } else {
+      out.push(`<g class="b-node" style="--i:${i}"><rect x="${(cx0 - 18).toFixed(1)}" y="${(cy0 - 11).toFixed(1)}" width="36" height="22" fill="var(--bg)" stroke="var(--accent-primary)" stroke-width="1"/></g>`);
+    }
   }
   // фигура масштаба
   out.push(`<g stroke="var(--fg-primary)" stroke-width="2" fill="none"><circle cx="150" cy="${bottom - 30}" r="4"/><path d="M150 ${bottom - 26} L150 ${bottom - 14} M150 ${bottom - 14} L145 ${bottom} M150 ${bottom - 14} L155 ${bottom} M145 ${bottom - 20} L155 ${bottom - 20}"/></g>`);
