@@ -1,5 +1,6 @@
 // Подход: биография, запись, факты, услуги (спека §11, слот 01).
 import { escape } from "../lib/html.mjs";
+import { ziggurat } from "../lib/buildings.mjs";
 
 export function aboutPage(ctx, lang) {
   const { site } = ctx;
@@ -27,6 +28,7 @@ export function aboutPage(ctx, lang) {
 
   return `<section class="section" id="s-01">
   <div class="section-head"><span class="num">01</span><h2>${escape(t(site.ui.approach))}</h2><span class="rule"></span><span class="dwg">${escape(t(site.location))} · UTC+3</span></div>
+  <figure class="scene">${ziggurat("about", lang === "ru" ? "Разрез опыта: три террасы" : "Section of experience: three terraces")}</figure>
   <div class="grid">
     <div class="c-two-thirds prose">${about}</div>
     <div class="c-third">

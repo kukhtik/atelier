@@ -4,6 +4,7 @@ import { renderBlocks } from "../lib/blocks.mjs";
 import { inline } from "../lib/inline.mjs";
 import { axonometry } from "../lib/axonometry.mjs";
 import { statusLabel, metricValue } from "../lib/plate.mjs";
+import { buildingFor } from "../lib/buildings.mjs";
 
 export function dossierPage(ctx, project, lang) {
   const { site, stack } = ctx;
@@ -60,6 +61,7 @@ export function dossierPage(ctx, project, lang) {
         : ""
     }
   </header>
+  <figure class="scene">${buildingFor(project, lang)}</figure>
   ${switchHtml}
   ${contextView}
   ${constructiveView}

@@ -660,3 +660,44 @@ li { margin-bottom: .4em; }
 .r-metric i { display: block; font-style: normal; font-size: 9px; letter-spacing: .04em; opacity: .75; }
 
 .titleblock .row b[data-avail] { color: var(--fg-primary); }
+
+/* ================= постройки ================= */
+.scene {
+  position: relative;
+  margin: var(--s-6) 0;
+  border: var(--line-hair) solid var(--line-structural);
+  background: var(--surface);
+  padding: var(--s-3);
+  overflow: hidden;
+}
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: var(--line-hair) dashed var(--line-grid-decor);
+  pointer-events: none;
+}
+.bld { display: block; width: 100%; height: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .b-floor { animation: b-rise .62s cubic-bezier(.2,0,0,1) both; animation-delay: calc(var(--i, 0) * 55ms); }
+  @keyframes b-rise { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+
+  .b-scan { animation: b-scan 7.5s linear infinite; }
+  @keyframes b-scan {
+    0%   { transform: translateY(600px); opacity: 0; }
+    8%   { opacity: 1; }
+    92%  { opacity: 1; }
+    100% { transform: translateY(-10px); opacity: 0; }
+  }
+
+  .b-node { animation: b-pulse 3.4s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 180ms); }
+  @keyframes b-pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+
+  .scene:hover .b-floor { animation-duration: .3s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .b-floor, .b-scan, .b-node { animation: none !important; opacity: 1; }
+  .b-scan { display: none; }
+}
+.scene .b-floor:hover rect, .scene .b-floor:hover path { stroke: var(--accent-primary); }

@@ -1,6 +1,7 @@
 // Реестр планшетов (спека §11, слот 02).
 import { escape, attr, routeHref } from "../lib/html.mjs";
 import { register } from "../lib/register.mjs";
+import { skyline } from "../lib/buildings.mjs";
 
 export function workPage(ctx, lang) {
   const { site, projects } = ctx;
@@ -14,6 +15,7 @@ export function workPage(ctx, lang) {
 
   return `<section class="section" id="s-02">
   <div class="section-head"><span class="num">02</span><h2>${escape(t(site.ui.work))}</h2><span class="rule"></span><span class="dwg">${projects.length} · ${escape(summary)}</span></div>
+  <figure class="scene">${skyline(projects, lang)}</figure>
   ${register(ctx, projects, lang, "work")}
   <p class="dwg" style="margin-top:var(--s-6)">${lang === "ru"
     ? "СТАТУС — ФАКТИЧЕСКОЕ СОСТОЯНИЕ; ГОДЫ УКАЗАНЫ ТАМ, ГДЕ ИЗВЕСТНЫ"
