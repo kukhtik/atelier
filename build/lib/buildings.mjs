@@ -122,7 +122,12 @@ export function spiral(seed = "spiral", label = "Спираль") {
   const out = [];
   const cx = 450, top = 90, bottom = 560, tilt = 0.42;
   const ax = (t) => cx + (t - 0.5) * 260 * tilt;
-  out.push(`<g class="b-mass"><path d="M${ax(0)} ${bottom} L${ax(1)} ${top}" stroke="var(--fg-primary)" stroke-width="2.4"/></g>`);
+  // земля
+  out.push(`<path d="M80 ${bottom} H820" stroke="var(--fg-primary)" stroke-width="3"/>`);
+  for (let x = 90; x < 820; x += 18) out.push(`<path d="M${x} ${bottom} l-9 9" stroke="var(--line-structural)" stroke-width="0.9"/>`);
+  // наклонная ось
+  out.push(`<g class="b-mass"><path d="M${ax(0)} ${bottom} L${ax(1)} ${top}" stroke="var(--fg-primary)" stroke-width="2.6"/></g>`);
+  // витки
   const turns = 5, steps = 90;
   for (let t = 0; t <= turns; t++) {
     const pts = [];
@@ -131,11 +136,29 @@ export function spiral(seed = "spiral", label = "Спираль") {
       const a = (u * turns - t) * Math.PI * 2;
       pts.push(`${(ax(u) + Math.cos(a) * 70).toFixed(1)} ${(y + Math.sin(a) * 18).toFixed(1)}`);
     }
-    out.push(`<path class="b-floor" style="--i:${t}" d="M${pts.join(" L")}" fill="none" stroke="var(--fg-primary)" stroke-width="${t % 2 ? 1 : 1.6}" stroke-opacity=".9"/>`);
+    out.push(`<g class="b-floor" style="--i:${t}"><path d="M${pts.join(" L")}" fill="none" stroke="var(--fg-primary)" stroke-width="${t % 2 ? 1 : 1.8}" stroke-opacity=".92"/></g>`);
+    // поперечные связи витка
+    const ties = [];
+    for (let i = 0; i <= steps; i += 6) {
+      const u = i / steps, y = bottom - (bottom - top) * u;
+      const a = (u * turns - t) * Math.PI * 2;
+      ties.push(`M${(ax(u) + Math.cos(a) * 70).toFixed(1)} ${(y + Math.sin(a) * 18).toFixed(1)}L${ax(u).toFixed(1)} ${y.toFixed(1)}`);
+    }
+    out.push(`<path d="${ties.join(" ")}" stroke="var(--line-structural)" stroke-width="0.7"/>`);
   }
-  for (let i = 0; i < 6; i++) {
-    const u = i / 5, y = bottom - (bottom - top) * u;
-    out.push(`<g class="b-node" style="--i:${i}"><rect x="${ax(u) - 26}" y="${y - 14}" width="52" height="28" fill="none" stroke="var(--accent-primary)" stroke-width="1"/></g>`);
+  // капсулы-объёмы
+  for (let i = 0; i < 10; i++) {
+    const u = i / 9, y = bottom - (bottom - top) * u;
+    const a = (u * turns) * Math.PI * 2;
+    out.push(`<g class="b-node" style="--i:${i}"><rect x="${(ax(u) + Math.cos(a) * 70 - 18).toFixed(1)}" y="${(y + Math.sin(a) * 18 - 11).toFixed(1)}" width="36" height="22" fill="var(--bg)" stroke="var(--accent-primary)" stroke-width="1"/></g>`);
+  }
+  // фигура масштаба
+  out.push(`<g stroke="var(--fg-primary)" stroke-width="2" fill="none"><circle cx="150" cy="${bottom - 30}" r="4"/><path d="M150 ${bottom - 26} L150 ${bottom - 14} M150 ${bottom - 14} L145 ${bottom} M150 ${bottom - 14} L155 ${bottom} M145 ${bottom - 20} L155 ${bottom - 20}"/></g>`);
+  // выноски уровней
+  for (let i = 0; i < 5; i++) {
+    const u = i / 4, y = bottom - (bottom - top) * u;
+    out.push(`<path d="M${(ax(u) + 96).toFixed(1)} ${y.toFixed(1)} h54" stroke="var(--line-structural)" stroke-width="0.8"/>`);
+    out.push(`<text x="${(ax(u) + 156).toFixed(1)}" y="${(y + 3).toFixed(1)}" class="ax-label" fill="var(--fg-secondary)">УР.${i + 1}</text>`);
   }
   return head(label, `bld-${seed}`) + out.join("") + scanline() + `</svg>`;
 }
